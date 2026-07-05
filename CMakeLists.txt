@@ -10,7 +10,7 @@ add_executable(PongGame
     src/Core/Game.cpp 
     src/Core/GameObject.cpp
     src/Core/Ball.cpp 
-    src/Core/Paddle.cpp
+    src/Core/Paddel.cpp
 )
 
 target_link_libraries(PongGame PRIVATE 
