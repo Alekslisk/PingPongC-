@@ -46,3 +46,7 @@ void Paddel::draw(sf::RenderWindow& window) const {
     shape.setFillColor(sf::Color::White);
     window.draw(shape);
 }
+
+sf::FloatRect Paddel::getBounds() const {
+    return sf::FloatRect(m_x, m_y, m_width, m_height);
+}

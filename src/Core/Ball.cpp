@@ -40,3 +40,7 @@ void Ball::draw(sf::RenderWindow& window) const {
     shape.setFillColor(sf::Color::White); 
     window.draw(shape);
 }
+
+sf::FloatRect Ball::getBounds() const {
+    return sf::FloatRect(m_x, m_y, m_radius * 2.0f, m_radius * 2.0f);
+}

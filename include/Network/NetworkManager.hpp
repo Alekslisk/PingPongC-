@@ -1,25 +1,26 @@
-#ifndef NETWORKMANAGER_HPP
-#define NETWORKMANAGER_HPP
-
+#pragma once
+#include <SFML/Network.hpp>
 #include <string>
 
-enum class NetworkRole {Host, Client};
+enum class NetworkRole { None, Host, Client };
 
-class NetworkManager{
-    private:
-        NetworkRole m_role;
+class NetworkManager {
+private:
+    sf::TcpSocket m_socket;
+    sf::TcpListener m_listener;
+    NetworkRole m_role = NetworkRole::None;
 
-    public:
-        NetworkManager(NetworkRole role);
+public:
+    NetworkManager();
+    
+    // Инициализация
+    bool hostGame(unsigned short port, const std::string& password);
+    bool connectToHost(const std::string& ip, unsigned short port, const std::string& password);
+    void disconnect();
+    
+    // Передача данных
+    void sendPacket(sf::Packet& packet);
+    bool receivePacket(sf::Packet& packet);
 
-        bool connectToPeer(const std::string& ip, unsigned short port);
-
-        void sendData(float myPaddelY, float ballX, float ballY);
-
-        void receiveData(float& enemyPaddel, float& ballX, float& ballY);
-
-        NetworkRole getRole() const {return m_role;};
+    NetworkRole getRole() const;
 };
-
-
-#endif

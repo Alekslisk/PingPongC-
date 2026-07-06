@@ -16,11 +16,13 @@ class Paddel : public GameObject{
 
         void update() override;
         void draw(sf::RenderWindow& window) const override;
+        sf::FloatRect getBounds() const override;
 
         void moveUp();
         void moveDown();
 
         void setY(float newY);
+
 };
 
 #endif
